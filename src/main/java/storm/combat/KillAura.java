@@ -9,17 +9,15 @@ import net.minecraft.util.math.Vec3d;
 public final class KillAura {
 
     public boolean enabled = false;
-
-    // ==== НАСТРОЙКИ ====
-    public float range = 3.8f;          // радиус удара
-    public float fov = 360.0f;          // сектор обзора в градусах (360 = круговой)
-    public boolean visCheck = false;    // бить только если видно цель
+    public float range = 3.8f;
+    public float fov = 360.0f;
+    public boolean visCheck = false;
     public boolean ignoreInvisible = true;
-    public boolean rotate = true;       // доворачивать камеру
-    public float smooth = 3.0f;         // плавность доворота (1 = мгновенно, 6+ = плавно)
-    public boolean useCooldown = true;  // ждать перезарядку атаки 1.9+
-    public int cps = 10;                // CPS, если useCooldown = false
-    public float cooldownThreshold = 0.95f; // порог готовности удара (0..1)
+    public boolean rotate = true;
+    public float smooth = 3.0f;
+    public boolean useCooldown = true;
+    public int cps = 10;
+    public float cooldownThreshold = 0.95f;
 
     private long lastAttackMs = 0L;
     private PlayerEntity currentTarget = null;
@@ -82,7 +80,6 @@ public final class KillAura {
                 }
             }
 
-            // приоритет: ближний по дистанции + легкий штраф за угол
             double score = dist;
             if (fov < 360.0f) {
                 Vec3d d = p.getEyePos().subtract(eye).normalize();
@@ -128,7 +125,6 @@ public final class KillAura {
         if (useCooldown) {
             float cd = mc.player.getAttackCooldownProgress(0.5f);
             if (cd < cooldownThreshold) return false;
-            // дополнительно не спамим чаще, чем раз в 50 мс
             return now - lastAttackMs >= 50L;
         } else {
             long delay = 1000L / Math.max(1, cps);
